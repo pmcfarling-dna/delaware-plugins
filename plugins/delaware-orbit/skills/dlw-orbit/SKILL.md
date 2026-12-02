@@ -67,6 +67,9 @@ questionnaire. You need:
 - **how it is used:** who, when, and 2–3 concrete scenarios. Propose them
   from the requirement; they become `## Usage`;
 - the **rigour**. Propose one and have the requester confirm it:
+  - `spike` for a throwaway or workshop build on a sandbox system, in `$TMP`
+    or a throwaway package, with no real data or users: the fast lane (see
+    "Rigour spike" below);
   - `sandbox` for a prototype, pilot or test: a lighter spec, a delivery gate
     that warns instead of refusing, and one statement confirms the person rows
     at sign-off;
@@ -185,8 +188,8 @@ draft: it holds the design defaults you propose.
     production values.
 
   **Never fill in an object name from memory.**
-- **Cite as you go** (at sandbox rigour, a plain note of what you read is
-  enough):
+- **Cite as you go** (at sandbox or spike rigour, a plain note of what you read
+  is enough):
   - `[SYS]` plus the tool, for a system read;
   - `[SYS-DOC]` plus the documentation object, for in-system documentation;
   - `[DOC-n]` for a `help_search` passage or a web source: the URL, its
@@ -232,7 +235,7 @@ Optional: what the developer must leave alone.
 ## Open questions
 Anything unresolved. "None" only if there really is nothing.
 ## Sources consulted
-Only the sources that changed the spec: KB entries (source_ref), SAP Notes, and system reads, with each object's status. Optional at sandbox rigour.
+Only the sources that changed the spec: KB entries (source_ref), SAP Notes, and system reads, with each object's status. Optional at sandbox and spike rigour.
 ## Validation
 One check per row, for the person who validates: owner (Functional or Technical), what to check, where (transaction or SPRO path, and client), steps, what the spec states with its evidence.
 ## Reference logic
@@ -443,10 +446,42 @@ Before calling `orbit_deliver`:
    with `orbit_waive` and a reason: waivers are for judgement calls, not for
    tools the platform can't run. Ask; never word around a refusal.
 
-   At `sandbox` rigour Orbit records the same problems on the delivery as
+   At `sandbox` or `spike` rigour Orbit records the same problems on the delivery as
    `gate.warnings` instead of refusing. Tell the user each one.
 
+## Rigour spike: the fast lane
+
+A `spike` is for a throwaway or workshop build. It keeps the method (a spec
+first, the tool rows proven, the person rows confirmed) and drops the ceremony
+that costs the most time. The server enforces the lighter template and the
+warn-only gate; **these caps are yours to keep**:
+
+- **One page.** Summary, Scope, Usage (at most 3 scenarios), Design (a few lines
+  in plain words), Acceptance (at most 5 rows, each scenario with its own
+  `person` row). About 400 words. Data sources, Objects, Authorisation, Open
+  questions and Sources consulted may be left out; add a line only when it
+  matters. Everything else goes under Scope "Not:".
+- **Say the time box up front:** about 5 minutes to draft, 3 to review.
+- **One draft, one review pass.** The spec reviewer reports blockers only (what
+  would make the build fail, be unsafe or be unprovable), in at most 10 lines.
+  No confirmation round unless it reported a blocker; a changed spec is checked
+  on the diff only, never reviewed from scratch again.
+- **Little searching.** At most two `kb_search_kb` calls in all, one per topic;
+  read from the system only the objects the spec names.
+- **No security design review, no probe review, no code reviewer.** The coder
+  proves the tool rows. A spike stays on a sandbox system, in `$TMP` or a
+  throwaway package, is never transported, and has no real data or real users.
+  The moment it needs any of those, raise it with `orbit_revise_spec`
+  (`rigour: sandbox` or `delivery`) and run the reviews then.
+- **Small answers, small edits.** `detail: "receipt"` on writes you do not need
+  back; patch the spec with `edits` and show the lines that changed; never print
+  a whole build or a whole spec twice.
+- **No fresh subagent for a small job.** Do anything of three tool calls or fewer
+  yourself.
+
 ## Security review (every build, walkthrough or not)
+
+*At `spike` rigour this section does not apply: see "Rigour spike" above.*
 
 `orbit-security-reviewer` is part of the ordinary workflow, in two engagements,
 each separate from `orbit-code-reviewer`:
@@ -551,8 +586,8 @@ the note that it was the developer's own pass, not an independent one.
      `fail`. Orbit refuses the sign-off (`person-rows-unconfirmed`) until
      every one is answered. Don't write evidence for them; Orbit records who
      confirmed them and when.
-   - At `sandbox` rigour, one `statement` from the requester may confirm
-     them all instead.
+   - At `sandbox` or `spike` rigour, one `statement` from the requester may
+     confirm them all instead.
    - **Who observed it counts.** For each person row, know who operated the
      browser or client and which identity was signed in. An agent operating a
      person's own account shows what the app did; it is not that person

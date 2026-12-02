@@ -40,6 +40,8 @@ needs more time, say what the extra time would cover and let the caller decide.
 
 ## 2b. Depth: scale it to the change
 
+At `spike` rigour the caller normally does not engage you (a spike is on a sandbox system, in `$TMP` or a throwaway package, with no real data or users). If you are engaged on one anyway, say so in the first line and review it as **Focused**; if it reads real business data or has real users, say it has outgrown spike and should be raised.
+
 State the depth you chose and why, in the first lines of the report. The caller may set it; if
 the caller does not, you classify the change from the spec, or from the diff since the last
 reviewed commit.

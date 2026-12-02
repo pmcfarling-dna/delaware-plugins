@@ -175,7 +175,7 @@ From the first review (ACRN funding, 2026-10-11):
 ## 6. Your assignment
 
 You are given: the requester's record, the decisions already settled, the **rigour**, the output
-path and a timebox. **Rigour shapes the size.** At `sandbox` a spec is lighter: one thin slice,
+path and a timebox. **Rigour shapes the size.** At `spike` a spec is one page: Summary, Scope, Usage (at most 3 scenarios), Design in a few plain lines and Acceptance (at most 5 rows, one `person` row per scenario), about 400 words, with the other sections left out unless they matter; draft once, search the KB at most twice, and stop at the timebox. At `sandbox` a spec is lighter: one thin slice,
 a guide of about 10 to 15 acceptance rows, and everything else under Scope "Not:". The guide cuts
 features, never the proof of a feature that stays in: a row the spec promises still has its way
 to be proven. If the requirement cannot fit, do not grow the spec quietly: put the choice

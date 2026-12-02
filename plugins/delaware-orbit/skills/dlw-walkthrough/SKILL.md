@@ -20,7 +20,8 @@ point at them.
    its journeys are written before the code;
 2. **independent reviewers** check the spec and then the build, each against
    the spec, not against the author's word, and a **security reviewer** looks
-   for what the spec allows that it should not;
+   for what the spec allows that it should not (at `spike`: one spec review pass,
+   and no build or security review);
 3. **the platform proves the quality:** Zenith's ATC for ABAP; the project's
    own build, tests, lint and the security probe for CAP and UI5;
 4. **the evidence is recorded** against a commit or transport: who accepted
@@ -208,10 +209,15 @@ first, and no personal data in evidence. Do not recite the rest as a list, and
 never present one of them as a choice.
 
 **Both branches:**
-- **Rigour `sandbox`** for every build banked here, a linked front end included.
-  Set it; never ask about depth, rigour or how thorough a review should be, and
-  never mention it in the check-in card or as a proposal. Choose the applicable checks yourself. Orbit's
-  gates and the independent reviews all stay.
+- **Rigour `spike`** for every build banked here, a linked front end included,
+  **unless the developer or facilitator asks for `sandbox`** (the fuller path,
+  with the build review and the security reviews). Spike is the workshop fast
+  lane: follow the caps in `/dlw-orbit` ("Rigour spike"). Set it; never ask about
+  depth, rigour or how thorough a review should be, and never put it in the
+  check-in card or offer it as a choice. Choose the applicable checks yourself. Say plainly what spike drops
+  where it matters (step 2, step 6, sign-off): the security reviews and the
+  build review. The platform's checks (step 7) and the person rows stay. At
+  `sandbox` Orbit's gates and the independent reviews all stay.
 - **Their own build numbers only.** Before building, reviewing or delivering,
   check with `orbit_get_build` that the build is assigned to them. If it isn't,
   stop.
@@ -416,7 +422,7 @@ reviewer** reads what it allows.
   `orbit-spec-reviewer` reviews it and returns the questions that must go back
   to the requester, while `orbit-security-reviewer` does its design review of
   the same first draft (`/dlw-orbit`, Security review), at the depth the spec
-  warrants. Start the two together and bring their questions back as one list.
+  warrants. Start the two together and bring their questions back as one list. **At `spike`** start only `orbit-spec-reviewer`, for one pass (blockers only), skip `orbit-security-reviewer`, and say so in one line.
 - **For an ABAP build the security reviewer does a design review only.** Its
   ABAP probes are not yet validated, so the code is not probed. Show its report
   as "design review only; the code was not probed", and say so again at sign-off.
@@ -464,7 +470,8 @@ reviewer** reads what it allows.
   start authorisation (search the KB first). When the KB holds a measured
   scripted route as well as the manual one, offer both and let the developer
   choose at intake.
-- **Give the writer the rigour and the size guide.** At `sandbox` that is one
+- **Give the writer the rigour and the size guide.** At `spike` that is one
+  page, at most 5 rows and about 400 words. At `sandbox` that is one
   thin slice and about 10 to 15 acceptance rows; what does not fit goes under
   Scope "Not:" or comes back to the developer as a choice. Cut features, never
   the proof of a feature that stays. Say how many rows and words the draft has.
@@ -517,7 +524,7 @@ Show the whole spec. Wait.
 shown. Then the work has a number and a history from its first version.
 
 - **Who does the work:** `/dlw-orbit` calls `orbit_open_build`, only after an
-  explicit yes. Rigour `sandbox`.
+  explicit yes. Rigour `spike` (step 0).
 - **Check what was stored.** Orbit takes the spec text as typed by the agent.
   Hash the file (`sha256sum`) first and pass it as `expected_sha256`: Orbit
   refuses a transfer slip before storing anything. Then show that the answer's
@@ -670,6 +677,10 @@ package, and re-run every check themselves. The coder's "done" is a claim; this
 is the evidence. The code reviewer checks conformance; the security reviewer
 attacks what the work package allows.
 
+- **At `spike`, skip this step.** Say once, plainly: "the build review and the
+  security probe are not run at spike; they run at sandbox", then go to step 7.
+  The platform's checks in step 7 still prove the quality, and nothing here is
+  recorded on the build.
 - **Who does the work:** `orbit-code-reviewer`, and, for a CAP or UI5 build,
   `orbit-security-reviewer` in its **probe review** before the first deploy, at
   the depth the change warrants (`/dlw-orbit`, Security review). An ABAP build
@@ -729,7 +740,7 @@ the evidence for each check. Sign-off records who accepted each scenario, and
 what Zenith (ABAP) or the evidence (CAP and UI5) showed at that moment.
 
 Orbit accepts some things only in a given state, so the order matters:
-waivers before delivery, the retrospective and security notes before sign-off.
+waivers before delivery, the retrospective and (not at spike) the security notes before sign-off.
 
 - **Say first which rows are met, which are not verified and why,** and that a
   demonstration is not by itself delivery or sign-off. Offer the developer the
@@ -739,7 +750,7 @@ waivers before delivery, the retrospective and security notes before sign-off.
   `orbit_waive` now.
 - **Deliver:** `/dlw-orbit deliver` with the build number, checking the links
   from step 5, then `orbit_deliver` with one check per tool row, each with its
-  evidence. At `sandbox` rigour, Orbit records problems as `gate.warnings`
+  evidence. At `sandbox` or `spike` rigour, Orbit records problems as `gate.warnings`
   instead of refusing: read each one out.
 - **Retrospective:** ask what they would do differently and what slowed them
   down. With their OK, record it with `orbit_add_note` now: Orbit refuses a note
@@ -752,7 +763,7 @@ waivers before delivery, the retrospective and security notes before sign-off.
   identity nobody had (two distinct people, a role they did not switch to) is not
   observed: it is `fail` with a reason that starts "not verified", and the build is
   reopened (or a lead signs off over it with a reason); never a quiet pass. Say
-  that plainly and go on with the rows that are observed. At `sandbox` one
+  that plainly and go on with the rows that are observed. At `sandbox` or `spike` one
   statement may confirm the `person` rows, but only when every one of them is
   observed and passes. Judge each row on its own evidence: the person's journey
   in the app can pass while a row that requires an automated run stays
