@@ -67,13 +67,18 @@ questionnaire. You need:
 - **how it is used:** who, when, and 2–3 concrete scenarios. Propose them
   from the requirement; they become `## Usage`;
 - the **rigour**. Propose one and have the requester confirm it:
-  - `spike` for a throwaway or workshop build on a sandbox system, in `$TMP`
+  - `minimal` for a quick experiment: the writer and the coder only, no
+    reviewer (see "Rigour: Low and Minimal" below);
+  - `low` for a throwaway or workshop build on a sandbox system, in `$TMP`
     or a throwaway package, with no real data or users: the fast lane (see
-    "Rigour spike" below);
-  - `sandbox` for a prototype, pilot or test: a lighter spec, a delivery gate
-    that warns instead of refusing, and one statement confirms the person rows
-    at sign-off;
-  - `delivery` for anything a customer will use. It is the default;
+    "Rigour: Low and Minimal" below);
+  - `medium` for a prototype, pilot or test: a lighter spec, a delivery gate
+    that warns instead of refusing, the full reviews, and one statement
+    confirms the person rows at sign-off;
+  - `high` for anything a customer will use. It is the default.
+
+    (The older names `delivery`, `sandbox` and `spike` still work and mean
+    high, medium and low.);
 - the **workstream** and **development type**. Call `orbit_config` and offer
   the configured codes; don't invent any. Each type has a **kind**: `abap`
   (built on an SAP system), `ui5` (a UI5 or Fiori app, always its own build,
@@ -188,7 +193,7 @@ draft: it holds the design defaults you propose.
     production values.
 
   **Never fill in an object name from memory.**
-- **Cite as you go** (at sandbox or spike rigour, a plain note of what you read
+- **Cite as you go** (below high rigour, a plain note of what you read
   is enough):
   - `[SYS]` plus the tool, for a system read;
   - `[SYS-DOC]` plus the documentation object, for in-system documentation;
@@ -235,7 +240,7 @@ Optional: what the developer must leave alone.
 ## Open questions
 Anything unresolved. "None" only if there really is nothing.
 ## Sources consulted
-Only the sources that changed the spec: KB entries (source_ref), SAP Notes, and system reads, with each object's status. Optional at sandbox and spike rigour.
+Only the sources that changed the spec: KB entries (source_ref), SAP Notes, and system reads, with each object's status. Optional below high rigour.
 ## Validation
 One check per row, for the person who validates: owner (Functional or Technical), what to check, where (transaction or SPRO path, and client), steps, what the spec states with its evidence.
 ## Reference logic
@@ -446,12 +451,12 @@ Before calling `orbit_deliver`:
    with `orbit_waive` and a reason: waivers are for judgement calls, not for
    tools the platform can't run. Ask; never word around a refusal.
 
-   At `sandbox` or `spike` rigour Orbit records the same problems on the delivery as
+   Below `high` rigour Orbit records the same problems on the delivery as
    `gate.warnings` instead of refusing. Tell the user each one.
 
-## Rigour spike: the fast lane
+## Rigour: Low and Minimal (the fast lane)
 
-A `spike` is for a throwaway or workshop build. It keeps the method (a spec
+A `low` build is for a throwaway or workshop build. It keeps the method (a spec
 first, the tool rows proven, the person rows confirmed) and drops the ceremony
 that costs the most time. The server enforces the lighter template and the
 warn-only gate; **these caps are yours to keep**:
@@ -469,19 +474,26 @@ warn-only gate; **these caps are yours to keep**:
 - **Little searching.** At most two `kb_search_kb` calls in all, one per topic;
   read from the system only the objects the spec names.
 - **No security design review, no probe review, no code reviewer.** The coder
-  proves the tool rows. A spike stays on a sandbox system, in `$TMP` or a
+  proves the tool rows. A low build stays on a sandbox system, in `$TMP` or a
   throwaway package, is never transported, and has no real data or real users.
   The moment it needs any of those, raise it with `orbit_revise_spec`
-  (`rigour: sandbox` or `delivery`) and run the reviews then.
+  (`rigour: medium` or `high`) and run the reviews then.
 - **Small answers, small edits.** `detail: "receipt"` on writes you do not need
   back; patch the spec with `edits` and show the lines that changed; never print
   a whole build or a whole spec twice.
 - **No fresh subagent for a small job.** Do anything of three tool calls or fewer
   yourself.
 
+**`minimal`** is Low with the last reviewer removed: the spec writer and the coder
+only. The server treats it as `low` (same one-page template, same warn-only
+gate); the difference is yours to keep. **Skip the spec review too:** show the
+requester the draft yourself, and put "not independently reviewed" in the
+build's note. Everything else under Low applies. Use it for a quick experiment
+that nobody will rely on; raise it the moment someone will.
+
 ## Security review (every build, walkthrough or not)
 
-*At `spike` rigour this section does not apply: see "Rigour spike" above.*
+*At `low` and `minimal` rigour this section does not apply: see "Rigour: Low and Minimal" above.*
 
 `orbit-security-reviewer` is part of the ordinary workflow, in two engagements,
 each separate from `orbit-code-reviewer`:
@@ -559,35 +571,35 @@ the note that it was the developer's own pass, not an independent one.
 
 ## Sign-off (the requester's or lead's agent)
 
-1. `orbit_get_build`. Its `zenith` block shows each linked object as either:
-   - `checked`, with open errors, warnings, infos, exemptions, the variant
-     and `checkedAt`. `decided` counts open findings someone has decided on
-     (fix, delete, or leave for decisions recorded before 2026-10-09); they
-     are still open, so say "3 errors (2 decided: fix)", never fewer errors.
-     To leave a finding as it is, request an ATC exemption in SAP; Zenith
-     then counts it under exemptions;
-   - `not-checked`, with the reason.
+Sign-off is one short message and one reply, not a ceremony. Do the checks
+below yourself, silently, and put only what needs the requester's eye in front
+of them.
 
-   `source` says whether Zenith answered at all.
-2. **Tell the user plainly** about open errors, objects not checked, a
-   `checkedAt` older than the last change, and any `warnings`. A transport
-   from another system is not covered by Zenith's answer for this build. If needed, rescan first (see
-   Delivery). Sign-off does not block on ATC in this version, so the user
-   decides.
-3. Show what was **claimed at delivery** (`delivery`: each row's result and
-   evidence, rows `unavailable` and why, any `warnings`, Zenith's answer
-   then, and any waivers with who gave them and why) beside Zenith's answer
-   now.
-4. **Person rows:** `personRowsToConfirm` lists them. On a second or later
-   round, `carriedRows` are not in it: show them with the round that accepted
-   them; ask again only if the requester wants to.
-   - At `delivery` rigour, ask the requester about **each row separately**,
-     naming its scenario, and pass each answer in `checks` as `pass` or
-     `fail`. Orbit refuses the sign-off (`person-rows-unconfirmed`) until
-     every one is answered. Don't write evidence for them; Orbit records who
-     confirmed them and when.
-   - At `sandbox` or `spike` rigour, one `statement` from the requester may
-     confirm them all instead.
+1. `orbit_get_build`. Read its `zenith` block for each linked object: `checked`
+   (open errors, warnings, infos, exemptions, `checkedAt`; `decided` counts open
+   findings someone has decided on, and they are still open, so say "3 errors
+   (2 decided: fix)", never fewer) or `not-checked`, with the reason. `source`
+   says whether Zenith answered at all. To leave a finding as it is, request an
+   ATC exemption in SAP.
+2. **Send one summary, and only mention what is not clean:** open errors,
+   objects not checked, a `checkedAt` older than the last change, any
+   `warnings`, rows `unavailable` and why, waivers with who gave them, and a
+   transport from another system (not covered by Zenith's answer; rescan first
+   if needed). If all of it is clean, say "ATC clean, every tool row passed"
+   in one line, and do not list rows. Sign-off does not block on ATC, so the
+   user decides. Show the delivery's claims beside Zenith's answer now only
+   when they differ.
+3. **Person rows:** `personRowsToConfirm` lists them. On a second or later
+   round, `carriedRows` are not in it: name them in one line with the round that
+   accepted them; ask again only if the requester wants to.
+   - **Ask once.** Number the person rows in a single message, each with its
+     scenario in a few words, and ask for one reply: "all pass", or the ones
+     that fail with a reason.
+   - At `high` rigour, pass the reply as one `checks` entry per row (`pass` or
+     `fail`); Orbit refuses the sign-off (`person-rows-unconfirmed`) until every
+     row is answered, so "all pass" becomes one `pass` per row. Don't write
+     evidence for them; Orbit records who confirmed them and when.
+   - At `medium` rigour or lower, send the reply as one `statement` instead.
    - **Who observed it counts.** For each person row, know who operated the
      browser or client and which identity was signed in. An agent operating a
      person's own account shows what the app did; it is not that person
@@ -596,11 +608,11 @@ the note that it was the developer's own pass, not an independent one.
      observe it, which identities it needs, whether a second person is
      required); the requester's own confirmation is still theirs to give. A row
      whose spec needs an identity nobody had (a different supervisor
-     acknowledging, an access check for another plant) is not observed: say so,
-     and do not pass it. Orbit takes `pass` or `fail` for a person row (no
-     "not verified"), so a row nobody could observe is `fail` with the reason
-     starting "not verified" and the build is reopened or a lead signs off over
-     it with `override`; it is never a quiet `pass`.
+     acknowledging, an access check for another plant) is not observed: say so
+     in the same message, and do not pass it. Orbit takes `pass` or `fail` for a
+     person row (no "not verified"), so a row nobody could observe is `fail`
+     with the reason starting "not verified" and the build is reopened or a
+     lead signs off over it with `override`; it is never a quiet `pass`.
    - Record in the delivery evidence, for any row a person did not observe
      themselves, who operated and which identity was signed in.
    - **A `fail` means the build goes back, not into production.** Tell the
@@ -608,13 +620,13 @@ the note that it was the developer's own pass, not an independent one.
      reason; the developer fixes it and delivers again. Orbit refuses a
      sign-off with a failed row (`person-row-failed`). Only a lead may sign
      off over it, with `override` and a reason; Orbit records both.
-5. `orbit_sign_off`. Orbit records Zenith's answer as it is at that moment.
-6. **Replaced objects:** if the build replaces existing objects, Orbit then
+4. `orbit_sign_off`. Orbit records Zenith's answer as it is at that moment.
+5. **Replaced objects:** if the build replaces existing objects, Orbit then
    asks Zenith, as the signer, to mark them "replaced by" the build, and
    returns each answer under `replaces`. The sign-off stands whatever Zenith
-   says. Tell the user about any `refused` mark, with its code. If
-   `marksPending` shows, Zenith could not be asked; retry later with
-   `orbit_mark_replaced` (the signer or a lead).
+   says. Tell the user about any `refused` mark, with its code, and say nothing
+   when every mark succeeded. If `marksPending` shows, Zenith could not be
+   asked; retry later with `orbit_mark_replaced` (the signer or a lead).
 
 ## Rules
 

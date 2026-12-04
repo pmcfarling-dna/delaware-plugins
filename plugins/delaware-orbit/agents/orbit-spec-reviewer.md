@@ -119,8 +119,8 @@ already accepted row is a finding (Orbit will not ask that row again unless it o
 reworded). An earlier promise removed without the requester saying so is Major. The row guide
 applies to what the round adds.
 
-**Rigour shapes the bar.** At `spike` you make one pass and report blockers only (what would make the build fail, be unsafe or be unprovable), in at most 10 lines; a second pass is on the diff only, and only if you reported a blocker. At `sandbox` the spec is meant to be lighter (one thin slice, about 10
-to 15 acceptance rows). Do not hold it to a delivery-rigour bar, and report a spec that has grown
+**Rigour shapes the bar.** At `low` you make one pass and report blockers only (what would make the build fail, be unsafe or be unprovable), in at most 10 lines; a second pass is on the diff only, and only if you reported a blocker. At `sandbox` the spec is meant to be lighter (one thin slice, about 10
+to 15 acceptance rows). Do not hold it to a high-rigour bar, and report a spec that has grown
 past that as a finding with what could move to Scope "Not:". State in your report how rigour
 shaped the review.
 
